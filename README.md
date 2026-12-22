@@ -14,7 +14,9 @@ new result.
 
 <!-- Three fixed rows, plus a "Proof data" row only when the proof uses a certificate. In the Paper row, give the
 paper's pages and the first eight hex digits of its SHA-256; then either "the last read this revision" or "the last
-read `<first eight hex digits>…`, and reviews/ lists every change since". -->
+read `<first eight hex digits>…`, and reviews/ lists every change since". In a partial formalization, where the main
+theorem is paper only, the Lean proof row reads "partial: the rows marked proved below, using only the three standard
+axioms; the main theorem is checked on paper only; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step". -->
 | Part | State |
 |---|---|
 | Paper | placeholder, 2 pages (`paper/preprint.tex`, SHA-256 `f51016c9…`). No human review. No checks yet: [reviews/](reviews/README.md) |

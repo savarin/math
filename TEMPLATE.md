@@ -165,6 +165,11 @@ A sibling result repository on the same pins already has the packages as clones.
   template's files do, and has at most 10,000 lines. Its second checker, NanoDa, fails on one-line
   alias theorems (`theorem foo := bar` at a new instance) and on heavy definitional unfolding; prove
   such steps directly.
+- A partial formalization proves some of the paper's lemmas in Lean but not its main theorem: a result
+  submitted on its written proof, with Lean to follow. The README then says so in fixed words: the main
+  theorem's row in the paper-to-Lean table reads `none` and `paper only`, the Lean proof row reads
+  "partial: …", and one sentence after the table's closing line says what the Lean states. Nothing in
+  the records may read as if the main theorem were checked in Lean.
 
 ## Writing the paper
 

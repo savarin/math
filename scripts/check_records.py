@@ -10,6 +10,7 @@ It checks the rules of TEMPLATE.md's rule table that a script can check:
 - the machinery: every file listed in scripts/template-files.json matches its hash there, unless support/README.md
   names it under "## Differences from the template", with a reason;
 - the shaped documents: README (title, opening sentence, six sections, fixed sentences, counts against the files,
+  a partial formalization's fixed wording when the main theorem is paper only,
   nothing a Verification run covers changed since its commit), BLUEPRINT headings, the reviews index, the yaml
   fields, comparator.json, the Lake package name, the paper's front matter, and paper/README.md: its facts as
   --write-paper-readme gives them from the paper's files, and its Highlights, written by hand, at most three
@@ -87,6 +88,8 @@ LINKS = {
     "statement": "; imports only Mathlib; the boundary check passes",
     "proof": "proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step",
     "proof_formal": "proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each source step",
+    "proof_partial": "partial: the rows marked proved below, using only the three standard axioms; the main theorem "
+                     "is checked on paper only; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step",
     "supporting": "Supporting facts have files of their own, listed in [BLUEPRINT.md](BLUEPRINT.md).",
     "checks": "[scripts/checks/](scripts/checks/README.md).",
     "verification": "Each check on record, with its revision and date; full records in [verification/](verification/).",
@@ -571,6 +574,10 @@ def readme(text, files, template, ident, catalog, formal=False):
     rows = table(status, "| Part | State |") or []
     labels = [r[0] for r in rows]
     first = "Source" if formal else "Paper"
+    lemmas = table(status, f"| {first} | Lean file | Proof |")
+    # A partial formalization: the Lean proves some of the paper's results, but the main theorem is paper only.
+    partial = bool(not formal and lemmas and lemmas[-1][0].startswith("Theorem")
+                   and lemmas[-1][1:3] == ["none", "paper only"] and any(r[2] == "proved" for r in lemmas))
     check(labels[:3] == [first, "Lean statement, `lean/Challenge.lean`", "Lean proof"]
           and labels[3:] in ([], ["Proof data"]), f"Status rows: {labels}")
     if formal and len(rows) >= 3:
@@ -593,20 +600,23 @@ def readme(text, files, template, ident, catalog, formal=False):
         count = NUMBERS[len(names)] if len(names) < len(NUMBERS) else str(len(names))
         noun = "theorem" if len(names) == 1 else "theorems"
         check(rows[1][1] == f"{count} {noun}{LINKS['statement']}", f"Lean statement row: \"{count} {noun}…\"")
-        check(rows[2][1] == LINKS["proof"], "Lean proof row: fixed form")
+        if partial:
+            check(rows[2][1] == LINKS["proof_partial"], "Lean proof row: fixed form of a partial formalization")
+        else:
+            check(rows[2][1] == LINKS["proof"], "Lean proof row: fixed form")
     if formal and len(rows) >= 3:
         count = NUMBERS[len(names)] if len(names) < len(NUMBERS) else str(len(names))
         noun = "theorem" if len(names) == 1 else "theorems"
         check(rows[1][1] == f"{count} {noun}{LINKS['statement']}", f"Lean statement row: \"{count} {noun}…\"")
         check(rows[2][1] == LINKS["proof_formal"], "Lean proof row: fixed form")
-    lemmas = table(status, f"| {first} | Lean file | Proof |")
     check(lemmas is not None, f"{first.lower()}-to-Lean table present")
     if lemmas:
         proofs = all(r[2] in ("proved", "proved, with the certificate", "paper only") for r in lemmas)
         check(proofs, "Proof column: proved, proved, with the certificate, or paper only")
         check(all((r[1] == "none") == (r[2] == "paper only") for r in lemmas), "paper-only rows have no Lean file")
-        check((formal or lemmas[-1][0].startswith("Theorem")) and "`lean/Solution.lean`" in lemmas[-1][1],
-              "main theorem last, with lean/Solution.lean")
+        check((formal or lemmas[-1][0].startswith("Theorem")) and ("`lean/Solution.lean`" in lemmas[-1][1] or partial),
+              "main theorem last, with lean/Solution.lean" + (", or paper only in a partial formalization" if partial
+                                                               else ""))
         paths = [p for r in lemmas for p in re.findall(r"`(lean/[^`]+\.lean)`", r[1])]
         missing = [p for p in paths if p not in files]
         check(not missing, f"every Lean file in the table exists: missing {missing or 'none'}")

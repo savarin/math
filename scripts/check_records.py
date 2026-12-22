@@ -448,6 +448,20 @@ def named_copies(copies, audits, records):
     return reached
 
 
+def table_digests(text):
+    """Fingerprints in the SHA-256 column of a Markdown table: a header cell names SHA-256, each row's cell a digest."""
+    found, column = set(), None
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.lstrip().startswith("|") else None
+        if cells is None:
+            column = None
+        elif column is None:
+            column = next((i for i, c in enumerate(cells) if c == "SHA-256"), None)
+        elif column < len(cells):
+            found.update(re.findall(r"`([0-9a-f]{6,64})(?:…)?`", cells[column]))
+    return found
+
+
 def evidence(files):
     audits = [f for f in files if f.startswith("reviews/") and f.count("/") == 1 and f.endswith(".md")
               and f != "reviews/README.md"]
@@ -457,7 +471,8 @@ def evidence(files):
     kept = kept_elsewhere()
     unmatched, unkept, used = [], [], set()
     for a in audits:
-        for cited in set(re.findall(r"(?<!Aggregate )SHA-256[^`]{0,30}`([0-9a-f]{6,64})", read(a))):
+        text = read(a)
+        for cited in set(re.findall(r"(?<!Aggregate )SHA-256[^`]{0,30}`([0-9a-f]{6,64})", text)) | table_digests(text):
             if any(h.startswith(cited) for h in sha):
                 continue
             key = next((k for k in kept if len(k) >= 8 and (k.startswith(cited) or cited.startswith(k))), None)
@@ -496,7 +511,7 @@ def evidence(files):
 
 def front_matter():
     tex = read("paper/preprint.tex") or ""
-    check(bool(re.search(r"\\title\{[^}]+", tex)), "paper has a title")
+    check(bool(re.search(r"\\title(\[[^\]]*\])?\{[^}]+", tex)), "paper has a title")
     check(bool(re.search(r"^\\date\{Preprint, \d{1,2} [A-Z][a-z]+ \d{4}\. Not peer reviewed\.\}$", tex, flags=re.M)),
           "page one says: Preprint, <day month year>. Not peer reviewed.")
     author = re.search(r"\\author\{([^}]*)\}", tex)

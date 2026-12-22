@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-22",
+  "version": "2026-12-22.2",
   "files": {
     ".gitignore": "b715bcafdaa6d4f2ed3d77b2b7773a332ffd00c0a0d787febfdec3168e25aeed",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -9,7 +9,7 @@
     ".github/workflows/palomar-preflight.yml": "30b1eaf0ad25f40479f31cba4ebff903330839f8343ca3edd948e334f7e08b73",
     "scripts/build.py": "f4fec6bfedbc44e38ba46231ce52476b5089b45bc62942eece0ed189f96a2a53",
     "scripts/check_boundary.py": "e71b6e66502a8d195bae09aad6bae240fd59e6ffa17affea42319588561310b6",
-    "scripts/check_records.py": "f874cccdaa062b869287632cd895d7b31593a3929f06e8e2f82c52b1de0efa28",
+    "scripts/check_records.py": "aff7b0cbe8a3f7f96b58c10db75ce6453b069662383bf374b94a7f72529993ac",
     "scripts/negative_control.sh": "3147e089284e97fd957dc8c9bc3d9b0adbba63d5970ed2ef03ff08e2aa73b589",
     "scripts/record_run.py": "ca0caf473893e84d5a35f391677f96f657811da1adc08642c1aa2f3a51d03c65",
     "scripts/run_comparator.sh": "f6f38f573f01dd568a9a01864057eea502816ad4b92323c43a7e4cbb2f3a1291",

@@ -58,6 +58,13 @@ sources:
       Placeholder: where the problem was posed, and how this source relates
       to the formal statement.
 
+# Optional, here after sources: other Lean developments the proof reuses or ports, each at the
+# revision used, with what was reused and how it changed. Palomar's review asks for them.
+# related_formalizations:
+#   - id: "Placeholder: the repository URL at the revision used"
+#     relationship: "builds-on"
+#     note: "Placeholder: which files were reused, and how they changed."
+
 status:
   scope: >-
     Placeholder: exactly what is proved, and what remains open.

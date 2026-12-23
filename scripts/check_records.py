@@ -65,6 +65,8 @@ COMPARATOR_KEYS = ["challenge_module", "solution_module", "theorem_names", "defi
                    "enable_nanoda"]
 YAML_KEYS = ["version", "project", "classification", "sources", "status", "automation", "fidelity", "review",
              "alignment"]
+RELATED = "related_formalizations"   # optional, right after sources: Lean this result reuses or ports
+RELATIONSHIPS = "builds-on|adapts|independent|supersedes|other"
 DIFFERENCES = "## Differences from the template"
 ELSEWHERE = "## Cited files kept elsewhere"
 RECORDS = "## Records kept with the revisions"
@@ -355,7 +357,16 @@ def comparator_and_yaml():
     check(config.get("enable_nanoda") is True, f"comparator.json enables NanoDa: {config.get('enable_nanoda')}")
     text = read("formalization.yaml")
     keys = re.findall(r"^([A-Za-z_]+):", text, flags=re.M)
-    check(keys == YAML_KEYS, f"formalization.yaml has the template's fields: {keys}")
+    want = YAML_KEYS[:4] + [RELATED] + YAML_KEYS[4:] if RELATED in keys else YAML_KEYS
+    check(keys == want, f"formalization.yaml has the template's fields, {RELATED} optional after sources: {keys}")
+    if RELATED in keys:
+        block = text.split(f"\n{RELATED}:", 1)[1].split("\nstatus:", 1)[0]
+        entries = re.split(r"^  - (?=id:)", block, flags=re.M)[1:]
+        bad = [e.split("\n")[0] for e in entries
+               if not re.search(rf'^    relationship: "({RELATIONSHIPS})"$', e, flags=re.M)
+               or not re.search(r"^    note:", e, flags=re.M)]
+        check(entries and not bad, f"each {RELATED} entry has an id, a relationship and a note: "
+                                   f"{len(entries)} entries, wanting {bad or 'none'}")
     axioms = re.search(r"^\s+axioms:\s*\[(.*)\]", text, flags=re.M)
     named = {a.strip().strip('"') for a in axioms.group(1).split(",")} if axioms else set()
     check(named == AXIOMS, f"formalization.yaml status.axioms are the three standard axioms: {sorted(named)}")

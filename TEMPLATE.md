@@ -258,6 +258,10 @@ each commit that touches the records.
   support files); then `uv run scripts/record_run.py`, which refuses to start if those files differ
   from the last commit; then the records, README row included, in a commit of their own. The run
   then covers exactly what is on the branch.
+- Each commit message says what changed: a type (`feat`, `fix`, `docs`, `chore`), a summary of at most
+  70 characters, then a bullet for each change. A version or a hash alone is not a summary:
+  `docs: record 68c8562's passing build, Comparator and negative control`, not
+  `docs: record the run of 68c8562`.
 - Records name no file a reader cannot open and no path on your machine; `record_run.py` replaces
   local paths in its outputs with `.` and `~`.
 - Update the catalog-status sentence on the day the catalog's status changes.
@@ -318,9 +322,15 @@ machinery file. To see what is behind the template's current version:
 
     uv run scripts/check_records.py --template ../math
 
-To take an update, copy the files it lists from the template, commit them as
-`chore: take template <version>`, and make a fresh run if a file a run covers changed. Do not merge the
-template's branch: its example README, paper and Lean collide with the result's own. When the template
+To take an update, copy the files it lists from the template and commit them with a message that says
+what the update brings, with the version in a bullet:
+
+    chore: take the template's rules for revisions, guides and reused Lean
+
+    - revisions/ keeps a copy of a committed file only when an audit or a listed record names it
+    - template version 2026-12-23, from 2026-12-19.2
+
+Then make a fresh run if a file a run covers changed. Do not merge the template's branch: its example README, paper and Lean collide with the result's own. When the template
 changes a machinery file, it rewrites the manifest with
 `uv run scripts/check_records.py --write-manifest <yyyy-mm-dd>` in the same commit.
 

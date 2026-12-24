@@ -1,10 +1,10 @@
 {
-  "version": "2026-12-23",
+  "version": "2026-12-23.2",
   "files": {
     ".gitignore": "b715bcafdaa6d4f2ed3d77b2b7773a332ffd00c0a0d787febfdec3168e25aeed",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
-    "TEMPLATE.md": "1bff4d27d1ec6571f9589b39e0daea3e2cdf914839c15d2fa664f856031239c6",
+    "TEMPLATE.md": "d6f59310697962aa869e122dc0eb46a446ae46bda6680f7f3d0e571699ed6caa",
     ".github/workflows/build.yml": "ccfaca9ac04d53f039dfb260eb3b37e1b0e256eabbffbb2c26e961d129e03e7c",
     ".github/workflows/palomar-preflight.yml": "30b1eaf0ad25f40479f31cba4ebff903330839f8343ca3edd948e334f7e08b73",
     "scripts/build.py": "f4fec6bfedbc44e38ba46231ce52476b5089b45bc62942eece0ed189f96a2a53",

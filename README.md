@@ -5,7 +5,9 @@ for example `# NLA-RA-01: Optimal pivot count for RPCholesky trace approximation
 parts, in this order: (1) the result in words, opening "Let …", with any limit on the claim; (2) one example a
 reader can check in their head; (3) "This answers problem <ID> of <catalog>, <who asked, or what it asks>[, in the
 negative]; <the best earlier result>." Every section below keeps its heading and its fixed sentences;
-`uv run scripts/check_records.py` checks them. -->
+`uv run scripts/check_records.py` checks them. A formalization of a published theorem has the repository's name as
+its title, and one line follows the paragraph as a paragraph of its own: "This formalizes <the result>."
+TEMPLATE.md, "Formalizing a published theorem", gives each of its differences. -->
 The template for publishing one result per repository. It carries a placeholder result, 1 + 1 = 2 in ℝ, through
 every step: statement, proof, paper and checks. [TEMPLATE.md](TEMPLATE.md) explains the layout and how to start a
 new result.
@@ -16,7 +18,8 @@ new result.
 paper's pages and the first eight hex digits of its SHA-256; then either "the last read this revision" or "the last
 read `<first eight hex digits>…`, and reviews/ lists every change since". In a partial formalization, where the main
 theorem is paper only, the Lean proof row reads "partial: the rows marked proved below, using only the three standard
-axioms; the main theorem is checked on paper only; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step". -->
+axioms; the main theorem is checked on paper only; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step". In a
+formalization the first row is Source, the published theorem with its pages, in place of Paper. -->
 | Part | State |
 |---|---|
 | Paper | placeholder, 2 pages (`paper/preprint.tex`, SHA-256 `f51016c9…`). No human review. No checks yet: [reviews/](reviews/README.md) |
@@ -82,7 +85,8 @@ as <status> (pull request #<n>)." (2) Only when formalization.yaml says the proo
 proof builds on <source, named as the paper names it>, cited in the paper; it makes no priority claim." (3) The AI
 disclosure, from "<model> constructs the proof." to "…has not been established.", word for word as in automation.notes
 in formalization.yaml and in the paper. (4) "The paper is for readers who
-know <…>." Earlier results belong in the opening paragraph. -->
+know <…>." Earlier results belong in the opening paragraph. A formalization has "Attribution and audience" in
+its place, opening "The theorem is <author>'s (<source>, <year>); this repository adds a Lean proof". -->
 In a result repository: the catalog's status before and after, the sources the proof builds on, the AI disclosure,
 and who the paper is for.
 

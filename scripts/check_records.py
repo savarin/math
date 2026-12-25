@@ -25,8 +25,9 @@ files with the template's. It prints one line per check and exits 1 if any fails
 template-files.json are not covered by a run: they check and record, and decide nothing about the proof.
 
 Profiles: the template itself (title `# math`) skips the catalog checks; a formalization of a published theorem (a
-folder name with no catalog ID) has a paper/ holding only README.md (the source), a Source row and source table in
-place of the paper's, and "Attribution and audience" in place of "Novelty and audience".
+folder name with no catalog ID) has the repository's name as its title, a paper/ holding only README.md (the source),
+a Source row and source table in place of the paper's, and "Attribution and audience" in place of "Novelty and
+audience".
 """
 import hashlib
 import json
@@ -580,7 +581,7 @@ def readme(text, files, template, ident, catalog, formal=False):
     if template:
         check(title == "# math", "title of the template")
     elif formal:
-        check(title.startswith("# ") and len(title) > 2, "title names the theorem")
+        check(title == f"# {ROOT.name}", f"title is the repository's name, `# {ROOT.name}`")
     else:
         check(title.startswith(f"# {ident}: "), f"title reads `# {ident}: <the catalog's title>`")
     sections = [h.replace("Novelty", "Attribution") if formal else h for h in SECTIONS]

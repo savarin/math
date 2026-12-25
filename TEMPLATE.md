@@ -101,8 +101,10 @@ nothing; this shows ours wouldn't.
 ## Starting a new result
 
 Name the repository `<catalog>-<ID>-<2 to 4 words from the problem's title>`: name the question, not
-the answer, so the name stays right for a proof, a disproof or a partial result. Clone the template
-instead of using GitHub's "Use this template" button, so that later fixes can still be pulled in:
+the answer, so the name stays right for a proof, a disproof or a partial result. A formalization of
+someone else's published theorem is named and written differently; see "Formalizing a published theorem"
+below. Clone the template instead of using GitHub's "Use this template" button, so that later fixes can
+still be pulled in:
 
     git clone git@github.com:savarin/math.git <repository>
     cd <repository>
@@ -122,6 +124,38 @@ Nothing in the tree needs renaming. Replace the text in:
 - `support/README.md`: what `support/` holds, each file named with what it is, or that the proof needs
   nothing there. A machinery file that must differ is listed there under "Differences from the template",
   with the reason.
+
+## Formalizing a published theorem
+
+A repository can also give a Lean proof of someone else's published theorem, outside any catalog, as
+`lean-heinavaara` and `lean-clarkson` do. Name it `lean-<the author or the topic>`, with no catalog ID:
+the checker then reads it as a formalization and holds it to the rules below. The rest of this guide
+applies unchanged.
+
+- The README's title is the repository's name: `# lean-heinavaara`. The paragraph under it keeps the
+  first two of the three parts that the README's opening comment lists: the theorem, opening "Let …",
+  and one example to check in your head. One line follows as a paragraph of its own: "This formalizes
+  <the result>." For Clarkson's theorem it reads "This formalizes Clarkson's inequalities and the
+  convexity of Lp." A numbered theorem carries its source's version, since numbering changes between
+  versions: "Theorem 1.4 of Heinävaara's *Tracial joint spectral measures* (arXiv:2310.03227v1)". The
+  line names a difference only if it is in the Lean statement itself: "with f(0) = 0 added". The rest
+  goes in the Status table and `paper/README.md`: the full citation, any source read only through a
+  later paper, results the source lacks, and repairs to its proof.
+- `paper/` holds only `README.md`, the source's page. It opens with the sentence "This repository
+  formalizes a published theorem; it holds no paper of its own." Four bullets follow: **Source**
+  (author, title, link, theorem and pages), **Formalized** (what the Lean states and every difference
+  from the source), **Statement review** and **Proof map**.
+- The Status table's first row is Source in place of Paper: the citation with its theorem and pages,
+  then the statement review's verdict; its Lean proof row ends "maps each source step". The second
+  table's first column is also Source, with one row for each numbered result of the source's proof.
+- The fifth section is "Attribution and audience" in place of "Novelty and audience". It opens "The
+  theorem is <author>'s (<source>, <year>); this repository adds a Lean proof", says what the Lean adds,
+  gives the AI disclosure word for word as in automation.notes, and ends "The Lean proof is for readers
+  who know …".
+- `formalization.yaml` names the published work, at a pinned version, as the source, with relationship
+  `formalizes`. `BLUEPRINT.md`'s key-lemma table begins `| Source | Lean file …`.
+- With no paper, `reviews/` holds the statement review against the source and any audit of the Lean,
+  and its index has no "What changed since the last audit" section.
 
 ## Building and checking
 
@@ -292,10 +326,11 @@ it, `2026-12-13-ai-reader-test-1/`. Each audit says, in this order:
 4. **What was checked**, step by step, and how: by hand, numerically, or in Lean.
 5. **What was not checked**, said plainly.
 
-After the audits, list what changed in the paper since the last one, so that no audit is credited
-with text it never read. A record kept in `revisions/` beside the copies, such as the author's notes on
-what changed between readings or the list of files a reader was given, is listed under
-`## Records kept with the revisions`, one line each: `` - `revisions/<file>`: what it is ``.
+After the audits, under `## What changed since the last audit`, list what changed in the paper since the
+last one, so that no audit is credited with text it never read. A record kept in `revisions/` beside the
+copies, such as the author's notes on what changed between readings or the list of files a reader was
+given, is listed under `## Records kept with the revisions`, one line each:
+`` - `revisions/<file>`: what it is ``.
 
 An example verdict line:
 
